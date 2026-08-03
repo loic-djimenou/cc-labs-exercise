@@ -25,6 +25,9 @@
           <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
             Reports
           </router-link>
+          <router-link to="/snake" :class="{ active: $route.path === '/snake' }">
+            Snake
+          </router-link>
         </nav>
         <LanguageSwitcher />
         <ProfileMenu
