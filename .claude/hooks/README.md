@@ -56,6 +56,51 @@ grep "Tool: Bash" .claude/logs/*.log
 - Lints JavaScript/Vue files with `eslint`
 - Blocks commits if linting fails
 
+### 3. Conventional Commit Check (`pre-tool-use-commit.sh`)
+
+**Purpose**: Rejects commit messages that do not follow Conventional Commits.
+
+**Trigger**: `PreToolUse` on the `Bash` tool. Inspects the command, and only acts
+when it is a `git commit` carrying a message.
+
+**Configuration**: `hooks.PreToolUse` in `.claude/settings.json`.
+
+**Validator**: `lib/conventional_commit.py`. This is the single source of truth —
+`.githooks/commit-msg` calls the same file, so a message that passes one hook
+passes the other.
+
+**What it rejects**:
+- Missing or unknown `<type>` prefix
+- Uppercase type, empty or non-lowercase scope
+- Missing space after the colon, empty description
+- Capitalised description, trailing period, non-imperative mood
+- Subject over 72 characters, body not separated by a blank line
+- `git commit --no-verify` (it would bypass the git-level check)
+
+**What it lets through**: merge commits, git-generated `revert` commits,
+`fixup!`/`squash!`, messages written in an editor or passed with `-F`, and
+messages containing shell substitution. In each case `.githooks/commit-msg`
+performs the real check at commit time.
+
+**Rules and rationale**: `.claude/skills/conventional-commits/SKILL.md`
+
+**Test a message without committing**:
+```bash
+python3 .claude/hooks/lib/conventional_commit.py --message "feat(theme): add toggle"
+```
+
+## Git-level enforcement (`.githooks/commit-msg`)
+
+The Claude Code hook only sees commits Claude makes. To validate every commit in
+the repo, including ones typed by hand, this repo ships a `commit-msg` hook.
+Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+To stop using it: `git config --unset core.hooksPath`.
+
 ## Disabling Hooks
 
 To temporarily disable a hook, you can:

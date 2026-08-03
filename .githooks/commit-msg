@@ -1,0 +1,23 @@
+#!/bin/bash
+#
+# git commit-msg hook: enforce Conventional Commits for every commit in this
+# repo, whoever makes it.
+#
+# Enable once per clone:
+#   git config core.hooksPath .githooks
+#
+# Shares its rules with the Claude Code PreToolUse hook via the same validator.
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+VALIDATOR="${REPO_ROOT}/.claude/hooks/lib/conventional_commit.py"
+
+if [ ! -f "$VALIDATOR" ]; then
+    exit 0
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "conventional-commit hook: python3 not found, skipping check" >&2
+    exit 0
+fi
+
+exec python3 "$VALIDATOR" --file "$1"
