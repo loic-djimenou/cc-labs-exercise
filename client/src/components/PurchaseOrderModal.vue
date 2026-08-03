@@ -347,7 +347,7 @@ watch(() => props.isOpen, (open) => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -356,9 +356,9 @@ watch(() => props.isOpen, (open) => {
 }
 
 .modal-container {
-  background: white;
+  background: var(--bg-surface);
   border-radius: 12px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-lg);
   max-width: 700px;
   width: 100%;
   max-height: 90vh;
@@ -372,20 +372,20 @@ watch(() => props.isOpen, (open) => {
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
 }
 
 .modal-title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
   letter-spacing: -0.025em;
 }
 
 .close-button {
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--text-secondary);
   cursor: pointer;
   padding: 0.5rem;
   display: flex;
@@ -396,8 +396,8 @@ watch(() => props.isOpen, (open) => {
 }
 
 .close-button:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-muted);
+  color: var(--text-primary);
 }
 
 .modal-body {
@@ -407,8 +407,8 @@ watch(() => props.isOpen, (open) => {
 }
 
 .context-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.25rem;
   margin-bottom: 1.5rem;
@@ -424,7 +424,7 @@ watch(() => props.isOpen, (open) => {
 .item-name {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -439,18 +439,18 @@ watch(() => props.isOpen, (open) => {
 }
 
 .priority-badge.high {
-  background: #fecaca;
-  color: #991b1b;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .priority-badge.medium {
-  background: #fed7aa;
-  color: #92400e;
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
 
 .priority-badge.low {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--info-bg);
+  color: var(--info-text);
 }
 
 .context-grid {
@@ -480,19 +480,19 @@ watch(() => props.isOpen, (open) => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .info-value {
   font-size: 0.938rem;
-  color: #0f172a;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
 .info-value.order-id,
 .info-value.sku {
   font-family: 'Monaco', 'Courier New', monospace;
-  color: #2563eb;
+  color: var(--accent);
 }
 
 .badge {
@@ -505,18 +505,18 @@ watch(() => props.isOpen, (open) => {
 }
 
 .badge.success {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .badge.info {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--info-bg);
+  color: var(--info-text);
 }
 
 .badge.danger {
-  background: #fecaca;
-  color: #991b1b;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .po-form {
@@ -544,17 +544,24 @@ watch(() => props.isOpen, (open) => {
 label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-tertiary);
 }
 
 .po-input,
 .po-textarea {
   padding: 0.75rem;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--border);
   border-radius: 8px;
   font-size: 0.95rem;
   transition: border-color 0.2s ease;
   font-family: inherit;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.po-input::placeholder,
+.po-textarea::placeholder {
+  color: var(--text-faint);
 }
 
 .po-textarea {
@@ -564,7 +571,7 @@ label {
 .po-input:focus,
 .po-textarea:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: var(--accent);
 }
 
 .estimated-total {
@@ -572,22 +579,22 @@ label {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
+  background: var(--sky-soft);
+  border: 1px solid var(--sky-pale);
   border-radius: 8px;
 }
 
 .total-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .error-banner {
   padding: 0.75rem 1rem;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-bg);
+  color: var(--danger-text);
   border-radius: 8px;
   font-size: 0.875rem;
 }
@@ -596,13 +603,13 @@ label {
 .empty-state {
   text-align: center;
   padding: 2rem;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.95rem;
 }
 
 .modal-footer {
   padding: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: flex-end;
   gap: 0.75rem;
@@ -610,37 +617,37 @@ label {
 
 .btn-secondary {
   padding: 0.625rem 1.25rem;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-weight: 500;
   font-size: 0.875rem;
-  color: #334155;
+  color: var(--text-body);
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
 }
 
 .btn-secondary:hover {
-  background: #e2e8f0;
-  border-color: #cbd5e1;
+  background: var(--border);
+  border-color: var(--border-strong);
 }
 
 .btn-primary {
   padding: 0.625rem 1.25rem;
-  background: #0f172a;
-  border: 1px solid #0f172a;
+  background: var(--btn-solid-bg);
+  border: 1px solid var(--btn-solid-bg);
   border-radius: 8px;
   font-weight: 500;
   font-size: 0.875rem;
-  color: white;
+  color: var(--btn-solid-text);
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #1e293b;
+  background: var(--btn-solid-bg-hover);
 }
 
 .btn-primary:disabled {

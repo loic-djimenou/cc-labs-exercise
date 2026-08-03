@@ -10,6 +10,13 @@ export default {
     subtitle: 'Sistema de Gestão de Estoque'
   },
 
+  theme: {
+    switchToDark: 'Alternar para modo escuro',
+    switchToLight: 'Alternar para modo claro',
+    light: 'Claro',
+    dark: 'Escuro'
+  },
+
   // Dashboard
   dashboard: {
     title: 'Visão Geral',

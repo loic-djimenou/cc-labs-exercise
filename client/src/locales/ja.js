@@ -10,6 +10,13 @@ export default {
     subtitle: '在庫管理システム'
   },
 
+  theme: {
+    switchToDark: 'ダークモードに切り替え',
+    switchToLight: 'ライトモードに切り替え',
+    light: 'ライト',
+    dark: 'ダーク'
+  },
+
   // Dashboard
   dashboard: {
     title: '概要',

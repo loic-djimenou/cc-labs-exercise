@@ -1,0 +1,232 @@
+/*
+ * Theme tokens.
+ *
+ * Every colour in the app resolves through one of these variables so that a
+ * single `data-theme` attribute on <html> flips the whole UI. Light values are
+ * the original palette; dark values are the slate-based counterparts.
+ *
+ * Token naming follows role, not hue-name-in-the-abstract:
+ *   bg-*      surfaces        border-*  outlines
+ *   text-*    type            accent-*  primary blue
+ *   success/warning/danger/info/purple  semantic families, each with
+ *     <name>          solid fill / chart series
+ *     <name>-strong   darker solid (light) — used for emphasis text/fills
+ *     <name>-bg       badge / pill background
+ *     <name>-text     text on <name>-bg
+ *     <name>-soft     very faint tinted panel background
+ */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #f1f5f9;
+
+  /* Borders */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Type */
+  --text-primary: #0f172a;
+  --text-strong: #1e293b;
+  --text-body: #334155;
+  --text-tertiary: #475569;
+  --text-secondary: #64748b;
+  --text-faint: #94a3b8;
+  --text-on-accent: #ffffff;
+
+  /* Accent (blue) */
+  --accent: #2563eb;
+  --accent-bright: #3b82f6;
+  --accent-light: #60a5fa;
+  --accent-lighter: #93c5fd;
+  --accent-pale: #bfdbfe;
+  --accent-soft: #eff6ff;
+  /* Darker end of the blue ramp — for gradient stops, not text */
+  --accent-deep: #1e40af;
+
+  /* Info */
+  --info-bg: #dbeafe;
+  --info-text: #1e40af;
+  --indigo-bg: #e0e7ff;
+  --indigo-text: #3730a3;
+  --sky-soft: #f0f9ff;
+  --sky-pale: #bae6fd;
+
+  /* Success */
+  --success: #10b981;
+  --success-strong: #059669;
+  --success-alt: #16a34a;
+  --success-light: #86efac;
+  --success-pale: #a7f3d0;
+  --success-bg: #d1fae5;
+  --success-bg-alt: #dcfce7;
+  --success-soft: #f0fdf4;
+  --success-text: #065f46;
+  --success-text-alt: #166534;
+
+  /* Warning */
+  --warning: #f59e0b;
+  --warning-strong: #d97706;
+  --warning-alt: #ea580c;
+  --warning-light: #fcd34d;
+  --warning-bg: #fed7aa;
+  --warning-bg-alt: #fef3c7;
+  --warning-soft: #fffbeb;
+  --warning-text: #92400e;
+
+  /* Danger */
+  --danger: #ef4444;
+  --danger-strong: #dc2626;
+  --danger-alt: #f43f5e;
+  --danger-bg: #fecaca;
+  --danger-bg-alt: #fee2e2;
+  --danger-soft: #fef2f2;
+  --danger-text: #991b1b;
+
+  /* Purple */
+  --purple: #8b5cf6;
+  --purple-alt: #a855f7;
+  --purple-strong: #9333ea;
+  --purple-light: #c084fc;
+  --purple-pale: #c4b5fd;
+  --purple-bg: #e9d5ff;
+  --purple-soft: #f5eaff;
+  --purple-soft-alt: #f5f3ff;
+  --purple-text: #7e22ce;
+  --purple-text-alt: #6b21a8;
+  --purple-text-deep: #4c1d95;
+
+  /* Mid-slate fill that carries white text in BOTH themes — chart bars and
+     neutral secondary buttons. Deliberately does not invert. */
+  --fill-neutral: #64748b;
+  --fill-neutral-hover: #475569;
+
+  /* Neutral solid button (dark fill on light, light fill on dark) */
+  --btn-solid-bg: #0f172a;
+  --btn-solid-bg-hover: #1e293b;
+  --btn-solid-text: #ffffff;
+
+  /* Brand gradient */
+  --brand-grad-from: #667eea;
+  --brand-grad-to: #764ba2;
+
+  /* Elevation & overlay */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --overlay: rgba(15, 23, 42, 0.45);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-app: #0b1120;
+  --bg-surface: #111a2e;
+  --bg-subtle: #172033;
+  --bg-muted: #1e293b;
+
+  /* Borders */
+  --border: #26334d;
+  --border-strong: #3a4b6b;
+
+  /* Type */
+  --text-primary: #f1f5f9;
+  --text-strong: #e2e8f0;
+  --text-body: #cbd5e1;
+  --text-tertiary: #a8b4c8;
+  --text-secondary: #94a3b8;
+  --text-faint: #7e8ca6;
+  --text-on-accent: #0b1120;
+
+  /* Accent (blue) — lifted for contrast on dark surfaces */
+  --accent: #60a5fa;
+  --accent-bright: #74a9fb;
+  --accent-light: #93c5fd;
+  --accent-lighter: #3b6fbf;
+  --accent-pale: #2c4f80;
+  --accent-soft: #16243d;
+  --accent-deep: #2563eb;
+
+  /* Info */
+  --info-bg: #1c3358;
+  --info-text: #bfdbfe;
+  --indigo-bg: #262f57;
+  --indigo-text: #c7d2fe;
+  --sky-soft: #12243a;
+  --sky-pale: #2a4d6e;
+
+  /* Success */
+  --success: #34d399;
+  --success-strong: #10b981;
+  --success-alt: #4ade80;
+  --success-light: #2f7d51;
+  --success-pale: #1f6b4d;
+  --success-bg: #123d2e;
+  --success-bg-alt: #14402d;
+  --success-soft: #0f2c21;
+  --success-text: #6ee7b7;
+  --success-text-alt: #86efac;
+
+  /* Warning */
+  --warning: #fbbf24;
+  --warning-strong: #f59e0b;
+  --warning-alt: #fb923c;
+  --warning-light: #a97a16;
+  --warning-bg: #4a2f10;
+  --warning-bg-alt: #43330d;
+  --warning-soft: #33280a;
+  --warning-text: #fcd34d;
+
+  /* Danger */
+  --danger: #f87171;
+  --danger-strong: #ef4444;
+  --danger-alt: #fb7185;
+  --danger-bg: #4d1f22;
+  --danger-bg-alt: #45191c;
+  --danger-soft: #331316;
+  --danger-text: #fca5a5;
+
+  /* Purple */
+  --purple: #a78bfa;
+  --purple-alt: #c084fc;
+  --purple-strong: #a855f7;
+  --purple-light: #d8b4fe;
+  --purple-pale: #6d5bb3;
+  --purple-bg: #3b2456;
+  --purple-soft: #2c1b41;
+  --purple-soft-alt: #241a3a;
+  --purple-text: #d8b4fe;
+  --purple-text-alt: #e9d5ff;
+  --purple-text-deep: #ddd6fe;
+
+  --fill-neutral: #64748b;
+  --fill-neutral-hover: #7a8ba5;
+
+  /* Neutral solid button — inverts so the fill still reads as "solid" */
+  --btn-solid-bg: #e2e8f0;
+  --btn-solid-bg-hover: #f1f5f9;
+  --btn-solid-text: #0b1120;
+
+  /* Brand gradient */
+  --brand-grad-from: #4c5fc4;
+  --brand-grad-to: #5d3a7d;
+
+  /* Elevation & overlay — shadows need more opacity to read on dark */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.55);
+  --overlay: rgba(0, 0, 0, 0.65);
+}
+
+/* Colour transition on theme flip — excluded from inputs mid-typing and
+   from transform/opacity animations so existing motion is untouched. */
+:root.theme-transition,
+:root.theme-transition * {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
